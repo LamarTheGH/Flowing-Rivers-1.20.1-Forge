@@ -16,9 +16,10 @@ jobs:
         with:
           gradle-version: '8.4'
       - run: gradle build --no-daemon
+        working-directory: flowing-rivers-mod
         env:
           JAVA_TOOL_OPTIONS: "-Xmx3G"
       - uses: actions/upload-artifact@v4
         with:
           name: flowing-rivers-1.0.0
-          path: build/libs/flowing-rivers-*.jar
+          path: flowing-rivers-mod/build/libs/flowing-rivers-*.jar
